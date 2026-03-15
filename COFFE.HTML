@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Nusantara - Specialty Coffee Indonesia</title>
+    <meta name="description" content="Kopi premium dari petani lokal Indonesia. Arabica, Robusta, Blend terbaik. Pesan online sekarang!">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6F4E37;
+            --secondary: #D4A574;
+            --accent: #F4E4BC;
+            --text: #2D1B14;
+            --bg: #FAF7F2;
+            --white: #FFFFFF;
+            --shadow: rgba(0,0,0,0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+           
+        [data-theme="dark"] {
+            --primary: #D4A574;
+            --secondary: #8B6F47;
+            --accent: #2D1B14;
+            --text: #FAF7F2;
+            --bg: #1A120F;
+            --white: #2D1B14;
+            --shadow: rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: linear-gradient(135deg, var(--bg) 0%, var(--accent) 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px var(--shadow);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(26,18,15,0.95);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 120px 5% 80px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .coffee-image {
+            width: 100%;
+            max-width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px var(--shadow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 1rem 2rem;
+            border: 2px solid transparent;
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .tab-button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        [data-theme="dark"] .product-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px var(--shadow);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 1rem 0;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background: var(--secondary);
+        }
+
+        /* MODALS */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            transform: translateX(400px);
+            transition: var(--transition);
+            z-index: 3000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .about-content, .contact-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 1rem 3%; }
+            .nav-links { display: none; }
+            .hero { flex-direction: column; text-align: center; gap: 2rem; }
+            .tabs { flex-direction: column; align-items: center; }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">☕ Kopi Nusantara</div>
+        <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#products" class="nav-link">Menu</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li><a href="#" class="nav-link" id="cartBtn"><i class="fas fa-shopping-cart"></i> Keranjang (<span id="cartCount">0</span>)</a></li>
+        </ul>
+        <div class="user-menu">
+            <i class="fas fa-user-circle fa-2x" id="userBtn" title="Login"></i>
+            <i class="fas fa-moon fa-2x" id="themeToggle" title="Dark Mode"></i>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="home" class="hero-section">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Rasakan Kelezatan<br><span style="color: var(--primary);">Kopi Nusantara</span></h1>
+                <p>Specialty coffee dari petani lokal terbaik Indonesia. Setiap tegukan adalah cerita dari pelosok negeri.</p>
+                <a href="#products" class="cta-button">
+                    <i class="fas fa-coffee"></i> Lihat Menu
+                </a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Kopi Specialty" class="coffee-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section">
+        <div class="about-content">
+            <h2 style="font-size: 3rem; margin-bottom: 2rem;">Cerita Kami</h2>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 3rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Kopi Nusantara adalah perjalanan cinta terhadap biji kopi terbaik dari Aceh sampai Papua. 
+                Langsung dari tangan petani lokal ke cangkir Anda.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                <div><i class="fas fa-leaf fa-3x" style="color: var(--primary); margin-bottom: 1rem; display: block;"></i><h3>100% Organik</h3></div>
+                <div><i class="fas fa-shipping-fast fa-3x" style="color: var(--primary); margin-bottom: 1rem; display: block;"></i><h3>Gratis Ongkir</h3></div>
+                <div><i class="fas fa-award fa-3x" style="color: var(--primary); margin-bottom: 1rem; display: block;"></i><h3>Premium Quality</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="products-section">
+        <div class="products-container">
+            <h2 style="text-align: center; font-size: 3rem; margin-bottom: 1rem;">Menu Kopi Premium</h2>
+            <p style="text-align: center; opacity: 0.9; margin-bottom: 3rem;">Pilih kopi favoritmu dari koleksi terbaik</p>
+            
+            <div class="tabs">
+                <button class="tab-button active" data-tab="all">Semua</button>
+                <button class="tab-button" data-tab="arabica">Arabica</button>
+                <button class="tab-button" data-tab="robusta">Robusta</button>
+                <button class="tab-button" data-tab="blend">Blend</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- PLACEHOLDER LOADING -->
+                <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; opacity: 0.7;">
+                    <i class="fas fa-spinner fa-spin fa-3x" style="color: var(--primary); margin-bottom: 1rem;"></i>
+                    <p>Memuat menu kopi terbaik...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <h2 style="font-size: 3rem; margin-bottom: 2rem;">Hubungi Kami</h2>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 3rem;">Siap melayani 24/7</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div><i class="fas fa-phone fa-2x" style="color: var(--primary); margin-bottom: 1rem; display: block;"></i><h3>+62 812-3456-7890</h3></div>
+                <div><i class="fas fa-envelope fa-2x" style="color: var(--primary); margin-bottom: 1rem; display: block;"></i><h3>hello@kopinusantara.com</h3></div>
+                <div><i class="fas fa-map-marker-alt fa-2x" style="color: var(--primary); margin-bottom: 1rem; display: block;"></i><h3>Jakarta, Indonesia</h3></div>
+            </div>
+        </div>
+    </section>
+<!-- CART MODAL -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h3>
+            <div id="cartItems" style="max-height: 300px; overflow-y: auto;"></div>
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                <div style="display: flex; justify-content: space-between; font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem;">
+                    <span>Total:</span>
+                    <span id="cartTotal">Rp 0</span>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-secondary" onclick="closeModal('cartModal')">Batal</button>
+                    <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <h3 id="authTitle">Login</h3>
+            <form id="authForm">
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <div class="auth-buttons">
+                    <button type="button" class="btn btn-secondary" onclick="toggleAuthMode()">Sign Up</button>
+                    <button type="submit" class="btn btn-primary">Masuk</button>
+                </div>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; opacity: 0.7; font-size: 0.9rem;">
+                Demo: user@example.com / password123
+            </p>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // ========================================
+        // GLOBAL STATE & DATA PRODUCTS PLACEHOLDER
+        // ========================================
+        let currentUser = null;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let authMode = 'login';
+
+        // ✅ PLACEHOLDER 6 PRODUK KOPI REALISTIS
+        const products = [
+            {
+                id: 1,
+                name: 'Arabica Gayo Aceh',
+                price: 85000,
+                category: 'arabica',
+                image: 'https://images.unsplash.com/photo-1512568400610-42b9a812ad7f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+                desc: 'Single origin Aceh, floral & citrus notes'
+            },
+            {
+                id: 2,
+                name: 'Robusta Lampung',
+                price: 65000,
+                category: 'robusta',
+                image: 'https://images.unsplash.com/photo-1511437470679-9f4817dd01cf?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+                desc: 'Bold body, chocolate & earthy'
+            },
+            {
+                id: 3,
+                name: 'Toraja Kalosi',
+                price: 120000,
+                category: 'arabica',
+                image: 'https://images.unsplash.com/photo-1577968897966-8899e9ce9c02?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+                desc: 'Sulawesi premium, herbal & spice'
+            },
+            {
+                id: 4,
+                name: 'Java Preanger',
+                price: 95000,
+                category: 'robusta',
+                image: 'https://images.unsplash.com/photo-1509043759401-9f5a4f8e69e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+                desc: 'Classic Jawa Barat, caramel sweetness'
+            },
+            {
+                id: 5,
+                name: 'Blend Premium House',
+                price: 75000,
+                category: 'blend',
+                image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+                desc: 'Perfect balance untuk espresso'
+            },
+            {
+                id: 6,
+                name: 'Bali Kintamani',
+                price: 110000,
+                category: 'arabica',
+                image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80',
+                desc: 'Volcanic soil, bright acidity'
+            }
+        ];
+
+        // ========================================
+        // 1. SMOOTH SCROLL NAVIGATION
+        // ========================================
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const target = document.querySelector(targetId);
+                
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    // Update active nav
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ========================================
+        // 2. SCROLL ANIMATIONS (Intersection Observer)
+        // ========================================
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ========================================
+        // 3. DARK MODE TOGGLE
+        // ========================================
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+
+        // ========================================
+        // 4. PRODUCTS TAB FILTER
+        // ========================================
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const category = button.dataset.tab;
+                renderProducts(category);
+            });
+        });
+
+        // ========================================
+        // 5. RENDER PRODUCTS (INI YANG BIKIN KOSONG TADI!)
+        // ========================================
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('productsGrid');
+            
+            let filteredProducts = products;
+            if (category !== 'all') {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+            
+            // ✅ GENERATE HTML PRODUK
+            grid.innerHTML = filteredProducts.map(product => `
+                <div class="product-card">
+                    <img src="${product.image}" alt="${product.name}" class="product-image" loading="lazy">
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p style="opacity: 0.7; margin-bottom: 1rem; font-size: 0.9rem;">${product.desc}</p>
+                        <div class="product-price">Rp ${product.price.toLocaleString()}</div>
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Tambah ke Keranjang
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========================================
+        // 6. CART SYSTEM (LocalStorage)
+        // ========================================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            saveCart();
+            showNotification(`${product.name} ditambahkan!`);
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // ========================================
+        // 7. CART MODAL
+        // ========================================
+        document.getElementById('cartBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            renderCartModal();
+            document.getElementById('cartModal').style.display = 'flex';
+        });
+
+        function renderCartModal() {
+            const cartItemsEl = document.getElementById('cartItems');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (cart.length === 0) {
+                cartItemsEl.innerHTML = '<p style="text-align: center; opacity: 0.7; padding: 2rem;">Keranjang kosong 😢<br><small>Tambahkan kopi favoritmu!</small></p>';
+            } else {
+                cartItemsEl.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <small>Rp ${item.price.toLocaleString()} × ${item.quantity}</small>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <button onclick="updateCartItem(${item.id}, -1)" style="background: #ff4444; color: white; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer;">−</button>
+                            <span style="min-width: 25px; text-align: center; font-weight: 600;">${item.quantity}</span>
+                            <button onclick="updateCartItem(${item.id}, 1)" style="background: var(--primary); color: white; border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer;">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            document.getElementById('cartTotal').textContent = `Rp ${total.toLocaleString()}`;
+        }
+
+        function updateCartItem(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+                renderCartModal();
+                updateCartUI();
+                saveCart();
+            }
+        }
+
+        // ========================================
+        // 8. AUTH SYSTEM (Demo)
+        // ========================================
+        document.getElementById('userBtn').addEventListener('click', showAuthModal);
+
+        document.getElementById('authForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Demo login
+            if (email === 'user@example.com' && password === 'password123') {
+                currentUser = { email };
+                document.querySelector('.user-menu .fa-user-circle').className = 'fas fa-user-check fa-2x';
+                closeModal('authModal');
+                showNotification('Login berhasil! ✅');
+            } else {
+                showNotification('Email/password salah! Coba: user@example.com / password123', 'error');
+            }
+        });
+
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'signup' : 'login';
+            document.getElementById('authTitle').textContent = authMode === 'login' ? 'Login' : 'Sign Up';
+        }
+
+        function showAuthModal() {
+            document.getElementById('authModal').style.display = 'flex';
+        }
+
+        // ========================================
+        // 9. UTILITY FUNCTIONS
+        // ========================================
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function checkout() {
+            if (!currentUser) {
+                showNotification('Silakan login dulu!', 'error');
+                showAuthModal();
+                return;
+            }
+            
+            showNotification(`Pesanan Rp ${document.getElementById('cartTotal').textContent} berhasil! Terima kasih! 🎉`);
+            cart = [];
+            updateCartUI();
+            saveCart();
+            closeModal('cartModal');
+        }
+
+        function showNotification(message, type = 'success') {
+            const notif = document.getElementById('notification');
+            notif.textContent = message;
+            notif.className = type === 'error' ? 'notification show bg-red-500' : 'notification show';
+            
+            setTimeout(() => {
+                notif.classList.remove('show');
+            }, 3000);
+        }
+
+        // ========================================
+        // 10. CLOSE MODAL ON OUTSIDE CLICK
+        // ========================================
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // ========================================
+        // 🔥 INIT APP - MULAI SEMUA FITUR
+        // ========================================
+        renderProducts();  // ✅ ISI PRODUCTS SEKARANG!
+        updateCartUI();
+        console.log('🌟 Kopi Nusantara App Loaded! Ready for GitHub! 🚀');
+    </script>
+</body>
+</html>
